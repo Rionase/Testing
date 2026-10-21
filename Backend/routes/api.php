@@ -11,6 +11,7 @@ Route::get('landing', [Controller::class, 'getLanding']);
 
 Route::prefix('auth')->group(function () {
     Route::post('register', [AuthController::class, 'register']);
+    Route::post('login', [AuthController::class, 'login']);
 });
 
 Route::prefix('product')->group(function () {

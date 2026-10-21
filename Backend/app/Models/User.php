@@ -57,7 +57,11 @@ class User extends Authenticatable implements JWTSubject
      */
     public function getJWTCustomClaims(): array
     {
-        return [];
+        return [
+            'id_user' => $this->getKey(),
+            'id_role' => $this->id_role,
+            'role_name' => $this->role->name,
+        ];
     }
 
     public function role(): BelongsTo
