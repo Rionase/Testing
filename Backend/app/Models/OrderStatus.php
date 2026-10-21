@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property int $id
+ * @property string $customer_status_name
  * @property string $name
  * @property boolean $is_midtrans_status
  * @property Carbon $created_at
@@ -22,6 +23,7 @@ class OrderStatus extends Model
     protected $table = 'order_status';
 
     protected $fillable = [
+        'customer_status_name',
         'name',
         'is_midtrans_status'
     ];
