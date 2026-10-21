@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
@@ -8,9 +9,19 @@ use App\Http\Controllers\OrderController;
 
 Route::get('landing', [Controller::class, 'getLanding']);
 
+Route::prefix('auth')->group(function () {
+    Route::post('register', [AuthController::class, 'register']);
+});
+
 Route::prefix('product')->group(function () {
-    Route::get('', [ProductController::class, 'getProduct'])->name('get_product');
-    Route::get('{id}', [ProductController::class, 'getProductDetail'])->name('get_product_detail');
+    Route::get('', [ProductController::class, 'getProduct']);
+    Route::get('{id}', [ProductController::class, 'getProductDetail']);
+});
+
+Route::prefix('order')->group(function () {
+    Route::get('', [OrderController::class, 'getOrder']);
+    Route::get('{id}', [OrderController::class, 'getOrderDetail']);
+    Route::post('', [OrderController::class, 'insertOrder']);
 });
 
 Route::prefix('midtrans')->group(function() {
@@ -20,10 +31,4 @@ Route::prefix('midtrans')->group(function() {
     if (env('APP_ENV') == 'local') {
         Route::post('transaction', [MidtransController::class, 'insertTransaction']);
     }
-});
-
-Route::prefix('order')->group(function () {
-    Route::get('', [OrderController::class, 'getOrder']);
-    Route::get('{id}', [OrderController::class, 'getOrderDetail']);
-    Route::post('', [OrderController::class, 'insertOrder']);
 });
