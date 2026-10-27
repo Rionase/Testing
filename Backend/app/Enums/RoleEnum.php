@@ -4,9 +4,10 @@ namespace App\Enums;
 
 enum RoleEnum: int
 {
-    case Admin = 1;
-
-    case Customer = 2;
+    case Guest = 1;
+    case Midtrans = 2;
+    case Admin = 3;
+    case Customer = 4;
 
     public function id(): int
     {

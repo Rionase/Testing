@@ -1,6 +1,7 @@
 <?php
 
-use App\Models\User;
+use App\Models\Admin;
+use App\Models\Customer;
 
 return [
 
@@ -16,7 +17,7 @@ return [
     */
 
     'defaults' => [
-        'guard' => env('AUTH_GUARD', 'api'),
+        'guard' => env('AUTH_GUARD', 'customer'),
         'passwords' => env('AUTH_PASSWORD_BROKER', 'users'),
     ],
 
@@ -38,9 +39,13 @@ return [
     */
 
     'guards' => [
-        'api' => [
+        'customer' => [
             'driver' => 'jwt',
-            'provider' => 'users',
+            'provider' => 'customer',
+        ],
+        'admin' => [
+            'driver' => 'jwt',
+            'provider' => 'admin',
         ],
         'web' => [
             'driver' => 'session',
@@ -66,10 +71,14 @@ return [
     */
 
     'providers' => [
-        'users' => [
+        'customer' => [
             'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', User::class),
+            'model' => env('AUTH_CUSTOMER_MODEL', Customer::class),
         ],
+        'admin' => [
+            'driver' => 'eloquent',
+            'model' => env('AUTH_ADMIN_MODEL', Admin::class),
+        ]
 
         // 'users' => [
         //     'driver' => 'database',

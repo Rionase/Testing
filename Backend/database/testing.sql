@@ -8,37 +8,48 @@ CREATE TABLE role (
 );
 
 INSERT INTO role (id, name, description, created_at, updated_at, deleted_at) VALUES
-( 1, 'Admin', NULL, NOW(), NOW(), NULL ),
-( 2, 'Customer', NULL, NOW(), NOW(), NULL );
+( 1, 'Guest', 'User yang melakukan order tanpa login maupun register.', NOW(), NOW(), NULL ),
+( 2, 'Midtrans', NULL, NOW(), NOW(), NULL ),
+( 3, 'Admin', NULL, NOW(), NOW(), NULL ),
+( 4, 'Customer', NULL, NOW(), NOW(), NULL );
 
 CREATE TABLE user (
     id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
     id_role INT NOT NULL,
-    email VARCHAR(256) NULL,
-    password VARCHAR(256) NULL,
-    google_id VARCHAR(256) NULL,
-    google_email VARCHAR(256) NULL,
-    google_token VARCHAR(256) NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     deleted_at TIMESTAMP NULL,
     CONSTRAINT fk_user_role FOREIGN KEY (id_role) REFERENCES role(id) ON UPDATE RESTRICT ON DELETE RESTRICT
 );
 
+INSERT INTO user (id, id_role, created_at, updated_at, deleted_at) VALUES
+( 1, 1, NOW(), NOW(), NULL ),
+( 2, 2, NOW(), NOW(), NULL ),
+( 3, 3, NOW(), NOW(), NULL );
+
 CREATE TABLE admin (
     id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
     id_user INT NOT NULL,
+    username VARCHAR(256) NOT NULL,
+    password VARCHAR(256) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     deleted_at TIMESTAMP NULL,
     CONSTRAINT fk_admin_user FOREIGN KEY (id_user) REFERENCES user(id) ON UPDATE RESTRICT ON DELETE RESTRICT
 );
 
+INSERT INTO admin (id, id_user, username, password, created_at, updated_at, deleted_at) VALUES
+( 1, 3, 'admin', '$2y$12$178Vor6JnX50TTVc5iy3.OVY9bXswRlCw7dRwlTUanFrRl/QRMhF6', NOW(), NOW(), NULL );
+
 CREATE TABLE customer (
     id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
     id_user INT NOT NULL,
-    name VARCHAR(256) NULL,
     email VARCHAR(256) NULL,
+    password VARCHAR(256) NULL,
+    google_id VARCHAR(256) NULL,
+    google_email VARCHAR(256) NULL,
+    google_token VARCHAR(256) NULL,
+    name VARCHAR(256) NULL,
     phone VARCHAR(20) NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -60,20 +71,21 @@ CREATE TABLE product (
     shipped_quantity INT NOT NULL DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    deleted_at TIMESTAMP NULL
+    deleted_at TIMESTAMP NULL,
+    updated_by INT NOT NULL,
 );
 
-INSERT INTO product (id, name, description, price, quantity, lock_quantity, shipped_quantity, created_at, updated_at, deleted_at) VALUES
-(1, 'Mouse Wireless Ergonomis', 'Mouse nirkabel 2.4GHz dengan sensor optik presisi tinggi', 150000.00, 25, 0, 0, NOW(), NOW(), NULL),
-(2, 'Keyboard Mekanikal RGB', 'Keyboard mekanikal 87 tombol dengan switch tactile dan lampu RGB', 450000.00, 15, 0, 0, NOW(), NOW(), NULL),
-(3, 'Kabel Data USB Type-C', 'Kabel pengisian daya cepat 60W dengan bahan nylon braided tahan lama', 35000.00, 50, 0, 0, NOW(), NOW(), NULL),
-(4, 'Stop Kontak 4 Lubang', 'Stop kontak dengan kabel sepanjang 1.5 meter dan saklar individual', 85000.00, 30, 0, 0, NOW(), NOW(), NULL),
-(5, 'Lampu LED 12 Watt', 'Lampu bohlam LED hemat energi dengan cahaya putih terang (Cool Daylight)', 25000.00, 100, 0, 0, NOW(), NOW(), NULL),
-(6, 'Buku Tulis A5 Grid', 'Buku catatan isi 80 lembar dengan kertas kotak-kotak halus 80gsm', 18000.00, 40, 0, 0, NOW(), NOW(), NULL),
-(7, 'Pulpen Gel Hitam 0.5mm', 'Pulpen tinta gel hitam dengan ujung pena presisi anti macet', 5000.00, 75, 0, 0, NOW(), NOW(), NULL),
-(8, 'Botol Minum Stainless 500ml', 'Tumbler termos tahan panas dan dingin hingga 12 jam', 95000.00, 20, 0, 0, NOW(), NOW(), NULL),
-(9, 'Handuk Mandi Microfiber', 'Handuk ukuran 70x140cm dengan daya serap air tinggi dan cepat kering', 60000.00, 0, 0, 0, NOW(), NOW(), NOW()),
-(10, 'Sapu Lantai Nylon', 'Sapu lantai dengan bulu nylon halus yang awet dan mudah dibersihkan', 30000.00, 12, 0, 0, NOW(), NOW(), NULL);
+INSERT INTO product (id, name, description, price, quantity, lock_quantity, shipped_quantity, created_at, updated_at, deleted_at, updated_by) VALUES
+(1, 'Mouse Wireless Ergonomis', 'Mouse nirkabel 2.4GHz dengan sensor optik presisi tinggi', 150000.00, 25, 0, 0, NOW(), NOW(), NULL, 3),
+(2, 'Keyboard Mekanikal RGB', 'Keyboard mekanikal 87 tombol dengan switch tactile dan lampu RGB', 450000.00, 15, 0, 0, NOW(), NOW(), NULL, 3),
+(3, 'Kabel Data USB Type-C', 'Kabel pengisian daya cepat 60W dengan bahan nylon braided tahan lama', 35000.00, 50, 0, 0, NOW(), NOW(), NULL, 3),
+(4, 'Stop Kontak 4 Lubang', 'Stop kontak dengan kabel sepanjang 1.5 meter dan saklar individual', 85000.00, 30, 0, 0, NOW(), NOW(), NULL, 3),
+(5, 'Lampu LED 12 Watt', 'Lampu bohlam LED hemat energi dengan cahaya putih terang (Cool Daylight)', 25000.00, 100, 0, 0, NOW(), NOW(), NULL, 3),
+(6, 'Buku Tulis A5 Grid', 'Buku catatan isi 80 lembar dengan kertas kotak-kotak halus 80gsm', 18000.00, 40, 0, 0, NOW(), NOW(), NULL, 3),
+(7, 'Pulpen Gel Hitam 0.5mm', 'Pulpen tinta gel hitam dengan ujung pena presisi anti macet', 5000.00, 75, 0, 0, NOW(), NOW(), NULL, 3),
+(8, 'Botol Minum Stainless 500ml', 'Tumbler termos tahan panas dan dingin hingga 12 jam', 95000.00, 20, 0, 0, NOW(), NOW(), NULL, 3),
+(9, 'Handuk Mandi Microfiber', 'Handuk ukuran 70x140cm dengan daya serap air tinggi dan cepat kering', 60000.00, 0, 0, 0, NOW(), NOW(), NOW(), 3),
+(10, 'Sapu Lantai Nylon', 'Sapu lantai dengan bulu nylon halus yang awet dan mudah dibersihkan', 30000.00, 12, 0, 0, NOW(), NOW(), NULL, 3);
 
 
 
@@ -126,6 +138,7 @@ CREATE TABLE `order` (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     deleted_at TIMESTAMP NULL,
+    updated_by INT NOT NULL,
     CONSTRAINT fk_order_order_status FOREIGN KEY (id_order_status) REFERENCES order_status(id) ON UPDATE RESTRICT ON DELETE RESTRICT
 );
 
@@ -144,6 +157,7 @@ CREATE TABLE order_detail (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     deleted_at TIMESTAMP NULL,
+    updated_by INT NOT NULL,
     CONSTRAINT fk_order_detail_order FOREIGN KEY (id_order) REFERENCES `order`(id) ON UPDATE RESTRICT ON DELETE RESTRICT,
     CONSTRAINT fk_order_detail_product FOREIGN KEY (id_product) REFERENCES product(id) ON UPDATE RESTRICT ON DELETE RESTRICT
 );

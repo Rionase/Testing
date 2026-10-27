@@ -17,9 +17,9 @@ class LoginService
         $email = $request->validated('email');
         $password = $request->validated('password');
 
-        $token = auth()->attempt(['email' => $email, 'password' => $password]);
+        $token = auth('customer')->attempt(['email' => $email, 'password' => $password]);
         if (!$token) {
-            throw new UnauthorizedException(message: 'Username or password is incorrect.');
+            throw new UnauthorizedException(message: 'Email or password is incorrect.');
         }
 
         return ResponseUtil::success(data: ['token' => $token]);
