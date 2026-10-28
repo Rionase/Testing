@@ -17,6 +17,8 @@ use Tymon\JWTAuth\Contracts\JWTSubject;
  * @property Carbon $created_at
  * @property Carbon $updated_at
  * @property Carbon $deleted_at
+ *
+ * @property User $user
  */
 class Admin extends Authenticatable implements JWTSubject
 {

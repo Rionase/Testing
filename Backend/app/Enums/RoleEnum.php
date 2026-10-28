@@ -13,4 +13,14 @@ enum RoleEnum: int
     {
         return $this->value;
     }
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::Guest => 'Guest',
+            self::Midtrans => 'Midtrans',
+            self::Admin => 'Admin',
+            self::Customer => 'Customer',
+        };
+    }
 }
