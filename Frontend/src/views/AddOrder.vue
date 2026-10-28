@@ -249,7 +249,7 @@
 <script setup>
 import { ref, reactive, computed, onMounted } from 'vue';
 import { fetchApi } from "@/utils/ApiUtils.js";
-import router from "@/router.js";
+import router from "@/router.ts";
 
 const availableProducts = ref([]);
 const isSubmitting = ref(false);

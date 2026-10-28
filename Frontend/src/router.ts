@@ -1,10 +1,10 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import Product from "@/views/Product.vue";
-import Order from "@/views/Order.vue";
-import AddOrder from "@/views/AddOrder.vue";
-import OrderDetail from "@/views/OrderDetail.vue";
+import { createRouter, createWebHistory, RouteRecordRaw } from 'vue-router'
+import Product from '@/views/Product.vue'
+import Order from '@/views/Order.vue'
+import AddOrder from '@/views/AddOrder.vue'
+import OrderDetail from '@/views/OrderDetail.vue'
 
-const routes = [
+const routes: Array<RouteRecordRaw> = [
     {
         path: '/product',
         name: 'product',
@@ -23,13 +23,13 @@ const routes = [
     {
         path: '/order/:id',
         name: 'orderDetail',
-        component: OrderDetail
-    }
+        component: OrderDetail,
+    },
 ]
 
 const router = createRouter({
     history: createWebHistory(import.meta.env.BASE_URL),
-    routes
+    routes,
 })
 
 export default router
