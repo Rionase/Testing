@@ -8,6 +8,7 @@ import Message from 'primevue/message'
 import { authService } from '@/services/authService'
 import { useToastNotification } from '@/composables/useToastNotification'
 import type { TLoginPayload } from '@/types/services/auth'
+import { isValidEmail } from "@/utils/validation";
 
 const router = useRouter()
 const { createSuccessToast, createErrorToast } = useToastNotification()
@@ -23,11 +24,6 @@ const errors = reactive({
     email: '',
     password: ''
 })
-
-const isValidEmail = (email: string): boolean => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    return emailRegex.test(email)
-}
 
 const validateForm = (): boolean => {
     let isValid = true
