@@ -72,7 +72,7 @@ CREATE TABLE product (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     deleted_at TIMESTAMP NULL,
-    updated_by INT NOT NULL,
+    updated_by INT NOT NULL
 );
 
 INSERT INTO product (id, name, description, price, quantity, lock_quantity, shipped_quantity, created_at, updated_at, deleted_at, updated_by) VALUES
