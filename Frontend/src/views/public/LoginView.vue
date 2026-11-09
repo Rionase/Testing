@@ -3,8 +3,12 @@ import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import InputText from 'primevue/inputtext'
 import InputPassword from 'primevue/inputpassword'
+import IconField from 'primevue/iconfield'
+import InputIcon from 'primevue/inputicon'
 import Button from 'primevue/button'
 import Message from 'primevue/message'
+import Eye from '@primeicons/vue/eye';
+import EyeSlash from '@primeicons/vue/eye-slash';
 import { authService } from '@/services/authService'
 import { useToastNotification } from '@/composables/useToastNotification'
 import type { TLoginPayload } from '@/types/services/auth'
@@ -14,6 +18,7 @@ const router = useRouter()
 const { createSuccessToast, createErrorToast } = useToastNotification()
 
 const isLoading = ref(false)
+const isPasswordMasked = ref(true)
 
 const form = reactive<TLoginPayload>({
     email: '',
@@ -73,7 +78,7 @@ const handleLogin = async () => {
             // HANDLE REDIRECT LOGIC
         } catch (error: any) {
             createErrorToast({
-                description: error.message
+                description: error.message || 'Failed to login',
             })
         } finally {
             isLoading.value = false
@@ -88,7 +93,7 @@ const handleLogin = async () => {
             <!-- Header -->
             <div class="auth-header">
                 <h1 class="auth-title">Welcome back</h1>
-                <p class="auth-subtitle">Please enter your details to sign in</p>
+                <p class="auth-subtitle">Please enter your details to login</p>
             </div>
 
             <!-- Form -->
@@ -116,18 +121,24 @@ const handleLogin = async () => {
                 <!-- Password Field -->
                 <div class="field-wrapper">
                     <label for="password" class="field-label">Password</label>
-                    <InputPassword
-                        id="password"
-                        v-model="form.password"
-                        placeholder="••••••••"
-                        :feedback="false"
-                        toggleMask
-                        :invalid="!!errors.password"
-                        :disabled="isLoading"
-                        maxlength="256"
-                        fluid
-                        class="custom-password"
-                    />
+                    <IconField>
+                        <InputPassword
+                            id="password"
+                            v-model="form.password"
+                            :type="isPasswordMasked ? 'password' : 'text'"
+                            placeholder="••••••••"
+                            :feedback="false"
+                            :invalid="!!errors.password"
+                            :disabled="isLoading"
+                            maxlength="256"
+                            fluid
+                            class="custom-password"
+                        />
+                        <InputIcon class="cursor-pointer" @click="isPasswordMasked = !isPasswordMasked">
+                            <Eye v-if="isPasswordMasked" />
+                            <EyeSlash v-else />
+                        </InputIcon>
+                    </IconField>
                     <Transition name="fade">
                         <Message v-if="errors.password" severity="error" variant="simple" size="small" class="field-error">
                             {{ errors.password }}
@@ -143,6 +154,12 @@ const handleLogin = async () => {
                     fluid
                     class="auth-button"
                 />
+
+                <!-- Register Link -->
+                <div class="auth-footer">
+                    <span class="footer-text">Don't have an account?</span>
+                    <router-link :to="{ name: 'register' }" class="footer-link">Register</router-link>
+                </div>
             </form>
         </div>
     </div>
@@ -225,6 +242,30 @@ const handleLogin = async () => {
     height: 42px;
     font-weight: 500;
     border-radius: 8px;
+}
+
+/* Footer Link */
+.auth-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.375rem;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.footer-text {
+    color: #737373;
+}
+
+.footer-link {
+    color: #0a0a0a;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.footer-link:hover {
+    text-decoration: underline;
 }
 
 /* Animations */

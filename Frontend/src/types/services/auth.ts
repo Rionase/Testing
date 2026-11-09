@@ -8,3 +8,13 @@ export type TLoginPayload = {
 export type TLoginResponse = TApiResponse<{
     token: string
 }>
+
+export type TRegisterPayload = {
+    email: string
+    password: string
+    confirm_password: string
+}
+
+export type TRegisterResponse = TApiResponse<{
+    token: string
+}>
