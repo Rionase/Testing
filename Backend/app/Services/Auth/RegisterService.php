@@ -51,7 +51,12 @@ class RegisterService
             ]);
 
             $connection->commit();
-            return ResponseUtil::success(data: null, message: 'Email successfully registered.');
+
+            $token = auth('customer')->attempt(['email' => $email, 'password' => $password]);
+            if (!$token) {
+                throw new BaseException('Failed to login to registered account.', 500);
+            }
+            return ResponseUtil::success(data: ['token' => $token]);
 
         } catch (Throwable $throwable) {
             $connection->rollBack();
