@@ -39,10 +39,7 @@ class Customer extends Authenticatable implements JWTSubject
         'google_email',
         'google_token',
         'name',
-        'phone',
-        'created_at',
-        'updated_at',
-        'deleted_at',
+        'phone'
     ];
 
     /**
@@ -52,7 +49,7 @@ class Customer extends Authenticatable implements JWTSubject
      */
     public function getJWTIdentifier(): int
     {
-        return $this->user->id;
+        return $this->getKey();
     }
 
     /**
@@ -69,7 +66,9 @@ class Customer extends Authenticatable implements JWTSubject
         ];
     }
 
-    protected function user(): BelongsTo
+    protected $with = ['user.role'];
+
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'id_user');
     }

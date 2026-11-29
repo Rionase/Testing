@@ -10,9 +10,9 @@ use App\Http\Controllers\OrderController;
 Route::get('landing', [Controller::class, 'getLanding']);
 
 Route::prefix('auth')->group(function () {
+    Route::get('me', [AuthController::class, 'me']);
     Route::post('register', [AuthController::class, 'register']);
     Route::post('login', [AuthController::class, 'login']);
-
     Route::post('admin/login', [AuthController::class, 'adminLogin']);
 });
 

@@ -29,10 +29,7 @@ class Admin extends Authenticatable implements JWTSubject
     protected $fillable = [
         'id_user',
         'username',
-        'password',
-        'created_at',
-        'updated_at',
-        'deleted_at',
+        'password'
     ];
 
     /**
@@ -42,7 +39,7 @@ class Admin extends Authenticatable implements JWTSubject
      */
     public function getJWTIdentifier(): int
     {
-        return $this->user->id;
+        return $this->getKey();
     }
 
     /**
@@ -59,7 +56,9 @@ class Admin extends Authenticatable implements JWTSubject
         ];
     }
 
-    protected function user(): BelongsTo
+    protected $with = ['user.role'];
+
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'id_user');
     }

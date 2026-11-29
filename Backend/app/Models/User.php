@@ -23,10 +23,7 @@ class User extends Model
     protected $table = 'user';
 
     protected $fillable = [
-        'id_role',
-        'created_at',
-        'updated_at',
-        'deleted_at'
+        'id_role'
     ];
 
     public function role(): BelongsTo
