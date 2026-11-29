@@ -18,3 +18,9 @@ export type TRegisterPayload = {
 export type TRegisterResponse = TApiResponse<{
     token: string
 }>
+
+export type TGetMeResponse = TApiResponse<{
+    id_user: number
+    role_name: string
+    name: string | null
+}>

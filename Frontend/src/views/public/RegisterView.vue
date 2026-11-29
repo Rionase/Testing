@@ -10,11 +10,12 @@ import Message from 'primevue/message'
 import Eye from '@primeicons/vue/eye'
 import EyeSlash from '@primeicons/vue/eye-slash'
 import { isValidEmail } from '@/utils/validation'
-import { authService } from '@/services/authService'
 import { useToastNotification } from '@/composables/useToastNotification'
 import type { TRegisterPayload } from '@/types/services/auth'
+import {useAuthStore} from "@/stores/authStore";
 
 const router = useRouter()
+const authStore = useAuthStore()
 const { createSuccessToast, createErrorToast } = useToastNotification()
 
 const isLoading = ref(false)
@@ -81,7 +82,7 @@ const handleRegister = async () => {
         isLoading.value = true
 
         try {
-            const response = await authService.register({
+            await authStore.register({
                 email: form.email,
                 password: form.password,
                 confirm_password: form.confirm_password
