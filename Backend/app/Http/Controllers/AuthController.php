@@ -4,10 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\Auth\AdminLoginRequest;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Http\Requests\Auth\LogoutRequest;
 use App\Http\Requests\Auth\MeRequest;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Services\Auth\AdminLoginService;
 use App\Services\Auth\LoginService;
+use App\Services\Auth\LogoutService;
 use App\Services\Auth\MeService;
 use App\Services\Auth\RegisterService;
 use Illuminate\Http\JsonResponse;
@@ -30,6 +32,11 @@ class AuthController
     }
 
     public function adminLogin(AdminLoginService $service, AdminLoginRequest $request): JsonResponse
+    {
+        return $service->handle($request);
+    }
+
+    public function logout(LogoutService $service, LogoutRequest $request): JsonResponse
     {
         return $service->handle($request);
     }
