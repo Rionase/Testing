@@ -38,5 +38,13 @@ export const useAuthStore = defineStore('auth', () => {
         }
     }
 
-    return { user, clearAuth, login, register, getMe }
+    const logout = async () => {
+        try {
+            await authService.logout()
+        } finally {
+            clearAuth()
+        }
+    }
+
+    return { user, clearAuth, login, register, getMe, logout }
 })

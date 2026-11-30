@@ -25,5 +25,10 @@ export const authService = {
 
         const response = await apiClient.get('auth/me')
         return response.data.data
+    },
+
+    async logout(): Promise<void> {
+
+        await apiClient.get('auth/logout')
     }
 }
