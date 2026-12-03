@@ -19,6 +19,14 @@ export type TRegisterResponse = TApiResponse<{
     token: string
 }>
 
+export type TGoogleAuthPayload = {
+    access_token: string
+}
+
+export type TGoogleAuthResponse = TApiResponse<{
+    token: string
+}>
+
 export type TGetMeResponse = TApiResponse<{
     id_user: number
     role_name: string

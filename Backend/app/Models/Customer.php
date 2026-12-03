@@ -16,7 +16,6 @@ use Tymon\JWTAuth\Contracts\JWTSubject;
  * @property string $password
  * @property string $google_id
  * @property string $google_email
- * @property string $google_token
  * @property string $name
  * @property string $phone
  * @property Carbon $created_at
@@ -37,7 +36,6 @@ class Customer extends Authenticatable implements JWTSubject
         'password',
         'google_id',
         'google_email',
-        'google_token',
         'name',
         'phone'
     ];

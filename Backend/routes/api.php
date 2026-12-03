@@ -13,6 +13,7 @@ Route::prefix('auth')->group(function () {
     Route::get('me', [AuthController::class, 'me']);
     Route::post('register', [AuthController::class, 'register']);
     Route::post('login', [AuthController::class, 'login']);
+    Route::post('google', [AuthController::class, 'google']);
     Route::post('admin/login', [AuthController::class, 'adminLogin']);
     Route::post('logout', [AuthController::class, 'logout']);
 });
@@ -32,7 +33,7 @@ Route::prefix('midtrans')->group(function() {
     Route::get('payment/{id_order}', [MidtransController::class, 'getPayment']);
     Route::post('payment-notification', [MidtransController::class, 'insertPaymentNotification']);
 
-    if (env('APP_ENV') == 'local') {
+    if (app()->isLocal()) {
         Route::post('transaction', [MidtransController::class, 'insertTransaction']);
     }
 });

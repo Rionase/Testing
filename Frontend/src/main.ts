@@ -1,5 +1,6 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
+import vue3GoogleLogin from 'vue3-google-login'
 import PrimeVue from 'primevue/config'
 import ToastService from 'primevue/toastservice'
 import Aura from '@primeuix/themes/aura'
@@ -8,9 +9,11 @@ import App from '@/views/App.vue'
 import {APP_CONFIG} from "./constants/appConfig";
 
 const app = createApp(App)
-const pinia = createPinia()
 
-app.use(pinia)
+app.use(createPinia())
+app.use(vue3GoogleLogin, {
+    clientId: APP_CONFIG.GOOGLE_CLIENT_ID
+})
 app.use(PrimeVue, {
     theme: {
         preset: Aura,

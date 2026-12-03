@@ -1,6 +1,8 @@
 import { apiClient } from './apiClient'
 import type {
     TGetMeResponse,
+    TGoogleAuthPayload,
+    TGoogleAuthResponse,
     TLoginPayload,
     TLoginResponse,
     TRegisterPayload,
@@ -18,6 +20,12 @@ export const authService = {
     async register(payload: TRegisterPayload): Promise<TRegisterResponse['data']> {
 
         const response = await apiClient.post<TLoginResponse>('auth/register', payload)
+        return response.data.data
+    },
+
+    async googleAuth(payload: TGoogleAuthPayload): Promise<TGoogleAuthResponse['data']> {
+
+        const response = await apiClient.post<TGoogleAuthResponse>('auth/google', payload)
         return response.data.data
     },
 

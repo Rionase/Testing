@@ -45,7 +45,6 @@ class RegisterService
                 'password' => Hash::make($password),
                 'google_id' => null,
                 'google_email' => null,
-                'google_token' => null,
                 'name' => null,
                 'phone' => null,
             ]);

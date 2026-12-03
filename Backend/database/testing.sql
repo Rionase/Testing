@@ -48,7 +48,6 @@ CREATE TABLE customer (
     password VARCHAR(256) NULL,
     google_id VARCHAR(256) NULL,
     google_email VARCHAR(256) NULL,
-    google_token VARCHAR(256) NULL,
     name VARCHAR(256) NULL,
     phone VARCHAR(20) NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

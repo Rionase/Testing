@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { authService } from '@/services/authService'
-import type { TLoginPayload, TRegisterPayload } from '@/types/services/auth'
+import type {TGoogleAuthPayload, TLoginPayload, TRegisterPayload} from '@/types/services/auth'
 import type { TUserGetMe } from "@/types/stores/authStore";
 
 export const useAuthStore = defineStore('auth', () => {
@@ -20,6 +20,12 @@ export const useAuthStore = defineStore('auth', () => {
 
     const register = async (payload: TRegisterPayload) => {
         const data = await authService.register(payload)
+        clearAuth()
+        localStorage.setItem('token', data.token)
+    }
+
+    const googleAuth = async (payload: TGoogleAuthPayload) => {
+        const data = await authService.googleAuth(payload)
         clearAuth()
         localStorage.setItem('token', data.token)
     }
@@ -46,5 +52,5 @@ export const useAuthStore = defineStore('auth', () => {
         }
     }
 
-    return { user, clearAuth, login, register, getMe, logout }
+    return { user, clearAuth, login, register, googleAuth, getMe, logout }
 })
