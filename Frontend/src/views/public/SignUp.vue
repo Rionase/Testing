@@ -97,7 +97,7 @@ const handleRegister = async () => {
             // HANDLE REDIRECT LOGIC
         } catch (error: any) {
             createErrorToast({
-                description: error.message || 'Failed to register account'
+                description: error.message || 'Failed to sign up account'
             })
         } finally {
             isLoading.value = false
@@ -246,7 +246,7 @@ const handleGoogleOauth = async () => {
                 <!-- Login Link -->
                 <div class="auth-footer">
                     <span class="footer-text">Already have an account?</span>
-                    <router-link :to="{ name: 'login' }" class="footer-link">Login</router-link>
+                    <router-link :to="{ name: 'sign-in' }" class="footer-link">Sign In</router-link>
                 </div>
             </form>
         </div>

@@ -33,7 +33,7 @@ class RegisterService
                 ->orWhere('google_email', $email)
                 ->exists();
             if ($email_exist) {
-                throw new ValidationException('Email has been registered.');
+                throw new ValidationException('Account has been registered.');
             }
 
             $user = User::query()->create([

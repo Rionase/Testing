@@ -7,12 +7,14 @@ import IconField from 'primevue/iconfield'
 import InputIcon from 'primevue/inputicon'
 import Button from 'primevue/button'
 import Message from 'primevue/message'
-import Eye from '@primeicons/vue/eye';
-import EyeSlash from '@primeicons/vue/eye-slash';
+import Eye from '@primeicons/vue/eye'
+import EyeSlash from '@primeicons/vue/eye-slash'
 import { useToastNotification } from '@/composables/useToastNotification'
 import type { TLoginPayload } from '@/types/services/auth'
-import { isValidEmail } from "@/utils/validation";
-import {useAuthStore} from "@/stores/authStore";
+import { isValidEmail } from '@/utils/validation'
+import { useAuthStore } from '@/stores/authStore'
+import { googleTokenLogin } from 'vue3-google-login'
+import googleIcon from '@/assets/icons/google.svg'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -73,17 +75,39 @@ const handleLogin = async () => {
             })
 
             createSuccessToast({
-                description: 'Login Successfully.'
+                description: 'Signed in successfully.'
             })
 
             // HANDLE REDIRECT LOGIC
         } catch (error: any) {
             createErrorToast({
-                description: error.message || 'Failed to login',
+                description: error.message || 'Failed to sign in'
             })
         } finally {
             isLoading.value = false
         }
+    }
+}
+
+const handleGoogleOauth = async () => {
+    isLoading.value = true
+    try {
+        const response = await googleTokenLogin()
+        await authStore.googleAuth({
+            access_token: response.access_token
+        })
+
+        createSuccessToast({
+            description: 'Signed in successfully.'
+        })
+
+        // HANDLE REDIRECT LOGIC
+    } catch (error: any) {
+        createErrorToast({
+            description: error.message || 'Failed to sign in with Google'
+        })
+    } finally {
+        isLoading.value = false
     }
 }
 </script>
@@ -94,7 +118,7 @@ const handleLogin = async () => {
             <!-- Header -->
             <div class="auth-header">
                 <h1 class="auth-title">Welcome back</h1>
-                <p class="auth-subtitle">Please enter your details to login</p>
+                <p class="auth-subtitle">Please enter your details to sign in</p>
             </div>
 
             <!-- Form -->
@@ -156,10 +180,29 @@ const handleLogin = async () => {
                     class="auth-button"
                 />
 
-                <!-- Register Link -->
+                <!-- Divider -->
+                <div class="auth-divider">
+                    <span>or</span>
+                </div>
+
+                <!-- Google OAuth Button -->
+                <Button
+                    type="button"
+                    severity="secondary"
+                    outlined
+                    fluid
+                    :disabled="isLoading"
+                    class="auth-button google-button"
+                    @click="handleGoogleOauth"
+                >
+                    <img :src="googleIcon" alt="" class="google-icon" aria-hidden="true" />
+                    <span>Continue with Google</span>
+                </Button>
+
+                <!-- Sign Up Link -->
                 <div class="auth-footer">
                     <span class="footer-text">Don't have an account?</span>
-                    <router-link :to="{ name: 'register' }" class="footer-link">Register</router-link>
+                    <router-link :to="{ name: 'sign-up' }" class="footer-link">Sign up</router-link>
                 </div>
             </form>
         </div>
@@ -243,6 +286,48 @@ const handleLogin = async () => {
     height: 42px;
     font-weight: 500;
     border-radius: 8px;
+}
+
+.google-button {
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    color: #171717;
+    border-color: #e5e5e5;
+}
+
+.google-button:hover {
+    background-color: #fafafa;
+    border-color: #d4d4d4;
+}
+
+.google-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+/* Divider */
+.auth-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #a3a3a3;
+    font-size: 0.75rem;
+    text-transform: lowercase;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.auth-divider span {
+    padding: 0 0.75rem;
 }
 
 /* Footer Link */

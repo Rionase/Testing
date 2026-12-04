@@ -49,7 +49,7 @@ class GoogleService
 
             $exist_email = Customer::query()->where('email', $google_email)->exists();
             if ($exist_email) {
-                throw new ValidationException('Email already exists.');
+                throw new ValidationException('Account has been registered with Email and Password.');
             }
 
             $customer = Customer::query()
