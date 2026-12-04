@@ -1,21 +1,21 @@
 import type { RouteRecordRaw } from 'vue-router'
-import LoginView from "../views/public/LoginView.vue";
-import RegisterView from "@/views/public/RegisterView.vue";
+import SignUp from "@/views/public/SignUp.vue";
+import SignIn from "@/views/public/SignIn.vue";
 
 const publicRoutes: RouteRecordRaw = {
     path: '/',
     children: [
         {
-            path: 'login',
-            name: 'login',
-            component: LoginView,
-            meta: { title: 'Login' }
+            path: 'sign-in',
+            name: 'sign-in',
+            component: SignIn,
+            meta: { title: 'Sign In' }
         },
         {
-            path: 'register',
-            name: 'register',
-            component: RegisterView,
-            meta: { title: 'Register' }
+            path: 'sign-up',
+            name: 'sign-up',
+            component: SignUp,
+            meta: { title: 'Sign Up' }
         }
     ]
 }
