@@ -1,5 +1,6 @@
 import { apiClient } from './apiClient'
 import type {
+    TAdminLoginPayload,
     TGetMeResponse,
     TGoogleAuthPayload,
     TGoogleAuthResponse,
@@ -26,6 +27,11 @@ export const authService = {
     async googleAuth(payload: TGoogleAuthPayload): Promise<TGoogleAuthResponse['data']> {
 
         const response = await apiClient.post<TGoogleAuthResponse>('auth/google', payload)
+        return response.data.data
+    },
+
+    async adminLogin(payload: TAdminLoginPayload): Promise<TLoginResponse['data']> {
+        const response = await apiClient.post<TLoginResponse>('auth/admin/login', payload)
         return response.data.data
     },
 

@@ -114,7 +114,7 @@ const handleGoogleOauth = async () => {
         })
 
         createSuccessToast({
-            description: 'Login Successfully.'
+            description: 'Signed in successfully.'
         })
 
         // HANDLE REDIRECT LOGIC
@@ -173,9 +173,8 @@ const handleGoogleOauth = async () => {
                             :disabled="isLoading"
                             maxlength="256"
                             fluid
-                            class="custom-password"
                         />
-                        <InputIcon class="cursor-pointer" @click="isPasswordMasked = !isPasswordMasked">
+                        <InputIcon class="password-toggle" @click="isPasswordMasked = !isPasswordMasked">
                             <Eye v-if="isPasswordMasked" />
                             <EyeSlash v-else />
                         </InputIcon>
@@ -201,9 +200,8 @@ const handleGoogleOauth = async () => {
                             :disabled="isLoading"
                             maxlength="256"
                             fluid
-                            class="custom-password"
                         />
-                        <InputIcon class="cursor-pointer" @click="isConfirmPasswordMasked = !isConfirmPasswordMasked">
+                        <InputIcon class="password-toggle" @click="isConfirmPasswordMasked = !isConfirmPasswordMasked">
                             <Eye v-if="isConfirmPasswordMasked" />
                             <EyeSlash v-else />
                         </InputIcon>
@@ -243,10 +241,10 @@ const handleGoogleOauth = async () => {
                     <span>Continue with Google</span>
                 </Button>
 
-                <!-- Login Link -->
+                <!-- Sign In Link -->
                 <div class="auth-footer">
                     <span class="footer-text">Already have an account?</span>
-                    <router-link :to="{ name: 'sign-in' }" class="footer-link">Sign In</router-link>
+                    <router-link :to="{ name: 'sign-in' }" class="footer-link">Sign in</router-link>
                 </div>
             </form>
         </div>
@@ -320,11 +318,11 @@ const handleGoogleOauth = async () => {
     margin-top: 0.125rem;
 }
 
-/* Button & Component Specifics */
-.custom-password {
-    width: 100%;
+.password-toggle {
+    cursor: pointer;
 }
 
+/* Buttons */
 .auth-button {
     margin-top: 0.5rem;
     height: 42px;

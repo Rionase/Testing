@@ -1,6 +1,8 @@
 import type { RouteRecordRaw } from 'vue-router'
 import SignUp from "@/views/public/SignUp.vue";
 import SignIn from "@/views/public/SignIn.vue";
+import SignOut from "@/views/public/SignOut.vue";
+import AdminSignIn from "@/views/public/AdminSignIn.vue";
 
 const publicRoutes: RouteRecordRaw = {
     path: '/',
@@ -16,7 +18,13 @@ const publicRoutes: RouteRecordRaw = {
             name: 'sign-up',
             component: SignUp,
             meta: { title: 'Sign Up' }
-        }
+        },
+        {
+            path: 'admin/sign-in',
+            name: 'admin/sign-up',
+            component: AdminSignIn,
+            meta: { title: 'Admin Sign In' }
+        },
     ]
 }
 
