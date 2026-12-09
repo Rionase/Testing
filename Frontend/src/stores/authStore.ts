@@ -1,11 +1,29 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { authService } from '@/services/authService'
 import type {TAdminLoginPayload, TGoogleAuthPayload, TLoginPayload, TRegisterPayload} from '@/types/services/auth'
 import type { TUserGetMe } from "@/types/stores/authStore";
+import {ROLES} from "@/constants/roles";
 
 export const useAuthStore = defineStore('auth', () => {
     const user = ref<TUserGetMe | null>(null)
+
+    const currentRole = computed(() => {
+        if (!user.value) return ROLES.GUEST
+        return user.value.role_name
+    })
+
+    const isAdmin = computed(() => currentRole.value === ROLES.ADMIN)
+    const isCustomer = computed(() => currentRole.value === ROLES.CUSTOMER)
+    const isGuest = computed(() => !user.value)
+
+    const hasAnyRole = (allowedRoles: string[]): boolean => {
+        return allowedRoles.includes(currentRole.value)
+    }
+
+    const getToken = (): string|null => {
+        return localStorage.getItem('token')
+    }
 
     const clearAuth = () => {
         user.value = null
@@ -58,5 +76,5 @@ export const useAuthStore = defineStore('auth', () => {
         }
     }
 
-    return { user, clearAuth, login, register, googleAuth, adminLogin, getMe, logout }
+    return { user, currentRole, isAdmin, isCustomer, isGuest, hasAnyRole, getToken, clearAuth, login, register, googleAuth, adminLogin, getMe, logout }
 })
