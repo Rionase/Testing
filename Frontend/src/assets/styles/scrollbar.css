@@ -1,0 +1,39 @@
+/* src/assets/scrollbar.css */
+
+/* Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #10b981 transparent;
+}
+
+/* Chrome, Edge, Safari */
+*::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+    background-color: #10b981;
+    border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background-color: #059669;
+}
+
+/* Khusus di dalam area hijau pekat (.sidebar-nav) agar thumb tetap kontras */
+.sidebar-nav {
+    scrollbar-color: #6ee7b7 transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background-color: #6ee7b7;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+    background-color: #a7f3d0;
+}

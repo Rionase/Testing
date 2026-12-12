@@ -5,6 +5,7 @@ import PrimeVue from 'primevue/config'
 import ToastService from 'primevue/toastservice'
 import 'primeicons/primeicons.css'
 import Aura from '@primeuix/themes/aura'
+import './assets/styles/scrollbar.css'
 import router from './router'
 import App from '@/views/App.vue'
 import {APP_CONFIG} from "./constants/appConfig";
