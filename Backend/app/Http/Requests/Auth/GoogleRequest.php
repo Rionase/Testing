@@ -2,10 +2,10 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Http\Requests\ApiRequest;
 use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Foundation\Http\FormRequest;
 
-class GoogleRequest extends FormRequest
+class GoogleRequest extends ApiRequest
 {
     /**
      * Determine if the user is authorized to make this request.

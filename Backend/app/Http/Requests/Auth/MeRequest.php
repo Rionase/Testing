@@ -3,11 +3,11 @@
 namespace App\Http\Requests\Auth;
 
 use App\Enums\RoleEnum;
+use App\Http\Requests\ApiRequest;
 use App\Utils\UserUtil;
 use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Foundation\Http\FormRequest;
 
-class MeRequest extends FormRequest
+class MeRequest extends ApiRequest
 {
     /**
      * Determine if the user is authorized to make this request.
