@@ -14,9 +14,11 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property int $quantity
  * @property int $lock_quantity
  * @property int $shipped_quantity
+ * @property string $thumbnail_location
  * @property Carbon $created_at
  * @property Carbon $updated_at
  * @property Carbon $deleted_at
+ * @property int $updated_by
  */
 class Product extends Model
 {
@@ -30,6 +32,8 @@ class Product extends Model
         'price',
         'quantity',
         'lock_quantity',
-        'shipped_quantity'
+        'shipped_quantity',
+        'thumbnail_location',
+        'updated_by',
     ];
 }

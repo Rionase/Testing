@@ -63,15 +63,27 @@ CREATE TABLE customer (
 CREATE TABLE product (
     id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
     name VARCHAR(128) NOT NULL,
-    description VARCHAR(256) NULL,
-    price INT NOT NULL,
+    description TEXT NULL,
+    price DECIMAL(15,2) NOT NULL,
     quantity INT NOT NULL DEFAULT 0,
     lock_quantity INT NOT NULL DEFAULT 0,
     shipped_quantity INT NOT NULL DEFAULT 0,
+    thumbnail_location VARCHAR(256) NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     deleted_at TIMESTAMP NULL,
     updated_by INT NOT NULL
+);
+
+CREATE TABLE product_image (
+    id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    id_product INT NOT NULL,
+    image_location VARCHAR(256) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    deleted_at TIMESTAMP NULL,
+    updated_by INT NOT NULL,
+    CONSTRAINT fk_product_image_image FOREIGN KEY (id_product) REFERENCES product(id) ON UPDATE RESTRICT ON DELETE RESTRICT
 );
 
 INSERT INTO product (id, name, description, price, quantity, lock_quantity, shipped_quantity, created_at, updated_at, deleted_at, updated_by) VALUES

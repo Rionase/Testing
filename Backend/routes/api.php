@@ -21,6 +21,7 @@ Route::prefix('auth')->group(function () {
 Route::prefix('product')->group(function () {
     Route::get('', [ProductController::class, 'getProduct']);
     Route::get('{id}', [ProductController::class, 'getProductDetail']);
+    Route::post('', [ProductController::class, 'insertProduct']);
 });
 
 Route::prefix('order')->group(function () {
